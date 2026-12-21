@@ -108,6 +108,8 @@ jobs:
           cargo clippy --locked --all-targets --all-features -- -D warnings
 
       - name: Build the extension wheel
+        env:
+          CARGO_PROFILE_RELEASE_CODEGEN_UNITS: "16"
         run: maturin build --release --locked --out dist
 
       - name: Test capsule unwind containment, error retry classification and SQL admission
